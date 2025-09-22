@@ -12,9 +12,12 @@
 int main()
 {
     // Print a message at startup.
+    std::cout << "Initial setup \n";
+    std::string owner;
+    std::cin>> owner;
 
     // Create vendingMachine object. Constructor will be called with no parameters.
-    VendingMachine vendingMachine;
+    VendingMachine vendingMachine(owner);
     // Print inventory using public printInventory member function (method).
     vendingMachine.printInventory();
 
@@ -28,8 +31,14 @@ int main()
 
     // Call the VendingMachine addType function with cola variable as parameter.
     vendingMachine.addType(cola);
+    vendingMachine.addType(fanta);
+    vendingMachine.addType(tabx);
     // Print inventory using public printInventory member function (method).
     vendingMachine.printInventory();
+
+
+    // PRint ut meny
+    vendingMachine.printMeny();
 
 
 

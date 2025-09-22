@@ -16,6 +16,9 @@ public:
     // Constructor.
     VendingMachine();
 
+    // constuctor som tar inn eier av maskinen
+    VendingMachine(std::string owner);
+
     // Destructor.
     ~VendingMachine();
 
@@ -25,6 +28,9 @@ public:
     // Member function. Returns nothing and takes no parameters.
     void printInventory();
 
+    // Meny funksjon til brusmaskinen, skal ikke ta inn noen verdier og ikke returnere noe
+    void printMeny();
+
 
 private:
 
@@ -33,6 +39,7 @@ private:
     // good idea due to reserved names starting with __ and because auto completion of names
     // will work more smoothly.
     std::vector<Soda> sodaTypes_;
+    std::string owner_;
 
 };
 

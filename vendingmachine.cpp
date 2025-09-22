@@ -5,8 +5,18 @@
 // Definition of VendingMachine constructor.
 VendingMachine::VendingMachine()
     : sodaTypes_()  // Initialization of sodaTypes_ vector. Explicit call to the constructor.
+    , owner_{"Default owner"}
 {
     std::cout << "Vending machine object constructed!" << std::endl;
+}
+
+
+// Legger til constructor for eier av maskinen
+VendingMachine::VendingMachine(std::string owner)
+    : sodaTypes_()
+    , owner_{owner}
+{
+    std::cout << "Owner of this machine is called: " << owner_ << '\n';
 }
 
 
@@ -28,4 +38,13 @@ void VendingMachine::addType(Soda s)
 void VendingMachine::printInventory()
 {
     std::cout << "Number of soda types registered: " << sodaTypes_.size() << std::endl;
+}
+
+// Print menu
+void VendingMachine::printMeny()
+{
+    for(int i{0}; i < static_cast<int>(sodaTypes_.size()); ++i)
+    {
+        std::cout << (i+1) << ")" << sodaTypes_[i].name_ << " - " << sodaTypes_[i].price_ << "Kr - " << sodaTypes_[i].inventory_ << " antall igjen" << '\n';
+    }
 }
